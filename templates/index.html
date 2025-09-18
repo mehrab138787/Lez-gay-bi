@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تست گرایش جنسی | روانشناسی</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.waves.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card {
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            background-color: rgba(255, 255, 255, 0.92);
+            border-radius: 28px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .card:hover {
+            transform: translateY(-8px) scale(1.015);
+            box-shadow: 0 35px 70px -15px rgba(0, 0, 0, 0.35);
+        }
+        
+        .gender-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1;
+            transform: perspective(1px) translateZ(0);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .gender-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 0%, rgba(255,255,255,0.3) 100%);
+            transform: translateX(-100%);
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: -1;
+        }
+        
+        .gender-btn:hover::before {
+            transform: translateX(0);
+        }
+        
+        .option-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform: perspective(1px) translateZ(0);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .option-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 4px;
+            background: currentColor;
+            transition: width 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        .option-btn:hover::after {
+            width: 100%;
+        }
+        
+        .progress-bar {
+            height: 16px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.4);
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            transition: width 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+            box-shadow: 0 0 10px rgba(79, 172, 254, 0.5);
+        }
+        
+        .fade-out {
+            animation: fadeOut 0.7s forwards cubic-bezier(0.65, 0, 0.35, 1);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.9s forwards cubic-bezier(0.65, 0, 0.35, 1);
+        }
+        
+        @keyframes fadeOut {
+            0% { opacity: 1; transform: translateX(0) scale(1); }
+            100% { opacity: 0; transform: translateX(-120px) scale(0.85); }
+        }
+        
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateX(120px) scale(0.85); }
+            100% { opacity: 1; transform: translateX(0) scale(1); }
+        }
+        
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+        
+        .heartbeat {
+            animation: heartbeat 1.5s ease-in-out infinite both;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.15); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.15); }
+            70% { transform: scale(1); }
+        }
+        
+        .shine {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .shine::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: right 0.6s;
+        }
+        
+        .shine:hover::before {
+            right: 100%;
+        }
+        
+        .glow {
+            box-shadow: 0 0 20px rgba(79, 172, 254, 0.6);
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #e60073, 0 0 20px #e60073;
+        }
+        
+        .wave-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            opacity: 0;
+        }
+        
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        
+        .bounce-in {
+            animation: bounce-in 1s both;
+        }
+        
+        @keyframes bounce-in {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .slide-in-left {
+            animation: slide-in-left 0.8s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+        }
+        
+        @keyframes slide-in-left {
+            0% { transform: translateX(-1000px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+        
+        .slide-in-right {
+            animation: slide-in-right 0.8s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+        }
+        
+        @keyframes slide-in-right {
+            0% { transform: translateX(1000px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+        
+        .rotate-in {
+            animation: rotate-in 1s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+        }
+        
+        @keyframes rotate-in {
+            0% { transform: rotate(-360deg); opacity: 0; }
+            100% { transform: rotate(0); opacity: 1; }
+        }
+        
+        .result-card {
+            transition: all 0.5s ease;
+            transform: perspective(1000px) rotateY(0deg);
+        }
+        
+        .result-card:hover {
+            transform: perspective(1000px) rotateY(5deg);
+        }
+        
+        .sparkle {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sparkle::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
+            transform: scale(0);
+            transition: transform 0.6s ease-out;
+        }
+        
+        .sparkle:hover::after {
+            transform: scale(1);
+            opacity: 0;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 300% 300%;
+            animation: gradient-shift 4s ease infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .flip-card {
+            perspective: 1000px;
+        }
+        
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+        }
+        
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        
+        .scale-hover {
+            transition: transform 0.3s ease;
+        }
+        
+        .scale-hover:hover {
+            transform: scale(1.05);
+        }
+        
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ripple::after {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+            background-repeat: no-repeat;
+            background-position: 50%;
+            transform: scale(10, 10);
+            opacity: 0;
+            transition: transform .5s, opacity 1s;
+        }
+        
+        .ripple:active::after {
+            transform: scale(0, 0);
+            opacity: .3;
+            transition: 0s;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center py-8 px-4">
+    <div id="vanta-bg" class="wave-bg"></div>
+    
+    <div class="container mx-auto max-w-3xl relative z-10">
+        <!-- Gender Selection -->
+        <div id="gender-selection" class="text-center" data-aos="fade-down">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-6 gradient-text">تست گرایش جنسی</h1>
+            <p class="text-white/90 mb-12 text-xl md:text-2xl">لطفاً جنسیت خود را انتخاب کنید:</p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-8">
+                <button onclick="chooseGender('male')" class="gender-btn male-btn px-12 py-6 rounded-3xl text-white font-extrabold text-2xl bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shine scale-hover ripple">
+                    <div class="flex items-center justify-center gap-4">
+                        <i data-feather="user" class="w-8 h-8"></i>
+                        <span>پسر</span>
+                    </div>
+                </button>
+                
+                <button onclick="chooseGender('female')" class="gender-btn female-btn px-12 py-6 rounded-3xl text-white font-extrabold text-2xl bg-gradient-to-r from-pink-500 to-pink-600 hover:from-pink-600 hover:to-pink-700 shine scale-hover ripple">
+                    <div class="flex items-center justify-center gap-4">
+                        <i data-feather="user" class="w-8 h-8"></i>
+                        <span>دختر</span>
+                    </div>
+                </button>
+            </div>
+            
+            <div id="note" class="mt-12 text-2xl font-extrabold text-pink-200 opacity-0 transition-opacity duration-700">
+                <span class="heartbeat inline-block neon-text">تو عاشق مهراب هستی ❤️</span>
+            </div>
+        </div>
+        
+        <!-- Question Section -->
+        <div id="question-section" class="hidden mt-16" data-aos="fade-up">
+            <div class="progress-bar mb-10">
+                <div id="progress" class="progress-fill w-0 rounded-full"></div>
+            </div>
+            
+            <div id="question-card" class="card p-10 bounce-in">
+                <h3 id="question-text" class="text-2xl md:text-3xl font-extrabold text-gray-800 mb-10 leading-relaxed text-center"></h3>
+                
+                <div class="flex flex-col gap-6">
+                    <button onclick="answerQuestion(1)" class="option-btn py-5 px-8 rounded-2xl border-2 border-gray-200 hover:border-blue-400 text-gray-700 hover:text-blue-600 font-bold text-xl transition-all scale-hover ripple">
+                        <span id="option1"></span>
+                    </button>
+                    
+                    <button onclick="answerQuestion(2)" class="option-btn py-5 px-8 rounded-2xl border-2 border-gray-200 hover:border-pink-400 text-gray-700 hover:text-pink-600 font-bold text-xl transition-all scale-hover ripple">
+                        <span id="option2"></span>
+                    </button>
+                    
+                    <button onclick="answerQuestion(3)" class="option-btn py-5 px-8 rounded-2xl border-2 border-gray-200 hover:border-purple-400 text-gray-700 hover:text-purple-600 font-bold text-xl transition-all scale-hover ripple">
+                        <span id="option3"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Result Section -->
+        <div id="result" class="hidden card p-10 mt-16" data-aos="zoom-in">
+            <h2 class="text-3xl font-extrabold text-center text-gray-800 mb-8">نتیجه تست شما</h2>
+            
+            <div id="result-details" class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div class="result-card bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-2xl text-center border border-blue-200 shadow-lg">
+                    <h3 class="text-blue-600 font-extrabold text-2xl mb-4">گرایش به همجنس</h3>
+                    <p id="gay-percent" class="text-4xl font-extrabold text-blue-700">0%</p>
+                </div>
+                
+                <div class="result-card bg-gradient-to-br from-pink-50 to-pink-100 p-6 rounded-2xl text-center border border-pink-200 shadow-lg">
+                    <h3 class="text-pink-600 font-extrabold text-2xl mb-4">گرایش به جنس مخالف</h3>
+                    <p id="lesbian-percent" class="text-4xl font-extrabold text-pink-700">0%</p>
+                </div>
+                
+                <div class="result-card bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-2xl text-center border border-purple-200 shadow-lg">
+                    <h3 class="text-purple-600 font-extrabold text-2xl mb-4">دوجنس‌گرا</h3>
+                    <p id="bisexual-percent" class="text-4xl font-extrabold text-purple-700">0%</p>
+                </div>
+            </div>
+            
+            <div class="w-full max-w-md mx-auto mb-10">
+                <canvas id="resultChart"></canvas>
+            </div>
+            
+            <button onclick="resetTest()" class="mt-8 w-full py-5 bg-gradient-to-r from-gray-600 to-gray-700 hover:from-gray-700 hover:to-gray-800 text-white font-extrabold text-xl rounded-2xl transition-all scale-hover ripple">
+                انجام مجدد تست
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Vanta.js background
+        let vantaEffect;
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof VANTA !== 'undefined' && VANTA.WAVES) {
+                vantaEffect = VANTA.WAVES({
+                    el: "#vanta-bg",
+                    mouseControls: true,
+                    touchControls: true,
+                    gyroControls: false,
+                    minHeight: 200.00,
+                    minWidth: 200.00,
+                    scale: 1.00,
+                    scaleMobile: 1.00,
+                    color: 0x667eea,
+                    shininess: 30.00,
+                    waveHeight: 15.00,
+                    waveSpeed: 1.00,
+                    zoom: 0.85
+                });
+            }
+        });
+
+        let gender = '';
+        let currentQuestion = 0;
+        let answers = [];
+        const questions = [
+            { 
+                q: "در مواجهه با شخصی که به او علاقه داری، واکنش شما چیست؟ (مثلاً از طریق پیام، نگاه یا رفتار)؟", 
+                options: ["به سمت پسرها جذب می‌شوم", "به سمت دخترها جذب می‌شوم", "هر دو را دوست دارم و فرقی ندارد"] 
+            },
+            { 
+                q: "وقتی در یک جمع هستید و احساس عاشقانه پیدا می‌کنید، بیشتر چه کسی را تصور می‌کنید؟", 
+                options: ["پسرها", "دخترها", "هر دو"] 
+            },
+            { 
+                q: "در فیلم یا سریال عاشقانه، بیشتر به چه شخصیتی علاقه دارید؟", 
+                options: ["قهرمان مرد", "قهرمان زن", "هر دو"] 
+            },
+            { 
+                q: "در تصورات عاشقانه خود، کدام تجربه برایتان جذاب‌تر است؟", 
+                options: ["دوست داشتن یک مرد", "دوست داشتن یک زن", "هر دو جذاب است"] 
+            },
+            { 
+                q: "اگر بخواهید یک ارتباط عمیق برقرار کنید، بیشتر کدام جنسیت را انتخاب می‌کنید؟", 
+                options: ["مردان", "زنان", "هیچ فرقی ندارد"] 
+            },
+            { 
+                q: "در مورد بیان احساسات عاشقانه، با چه کسی راحت‌تر هستید؟", 
+                options: ["با پسرها", "با دخترها", "هر دو"] 
+            },
+            { 
+                q: "چه کسی قلب شما را سریع‌تر به تپش می‌اندازد؟", 
+                options: ["پسر", "دختر", "هر دو"] 
+            },
+            { 
+                q: "در دنیای واقعی، چه کسی بیشتر توجه شما را جلب می‌کند؟", 
+                options: ["مردها", "زنان", "هر دو"] 
+            },
+            { 
+                q: "در مورد دوست داشتن و رابطه، کدام تجربه را قبلاً داشته‌اید؟", 
+                options: ["پسر", "دختر", "هر دو"] 
+            },
+            { 
+                q: "اگر عاشق شوید، بیشتر چه کسی را در نظر می‌گیرید؟", 
+                options: ["پسر", "دختر", "هر دو"] 
+            }
+        ];
+
+        function chooseGender(selectedGender) {
+            gender = selectedGender;
+            if (gender === 'male') {
+                document.getElementById('note').style.opacity = '1';
+                
+                // Create confetti effect
+                createConfetti();
+            }
+            
+            document.getElementById('gender-selection').classList.add('fade-out');
+            
+            setTimeout(() => {
+                document.getElementById('gender-selection').classList.add('hidden');
+                document.getElementById('question-section').classList.remove('hidden');
+                document.getElementById('question-section').classList.add('fade-in');
+                showQuestion();
+            }, 700);
+        }
+
+        function showQuestion() {
+            if (currentQuestion < questions.length) {
+                const question = questions[currentQuestion];
+                document.getElementById('question-text').textContent = question.q;
+                document.getElementById('option1').textContent = question.options[0];
+                document.getElementById('option2').textContent = question.options[1];
+                document.getElementById('option3').textContent = question.options[2];
+                
+                const progress = ((currentQuestion + 1) / questions.length * 100);
+                document.getElementById('progress').style.width = `${progress}%`;
+            } else {
+                submitAnswers();
+            }
+        }
+
+        function answerQuestion(option) {
+            const card = document.getElementById('question-card');
+            card.classList.add('fade-out');
+            
+            answers.push(option);
+            currentQuestion++;
+            
+            setTimeout(() => {
+                card.classList.remove('fade-out');
+                card.classList.add('fade-in');
+                setTimeout(() => {
+                    card.classList.remove('fade-in');
+                    showQuestion();
+                }, 400);
+            }, 700);
+        }
+
+        function submitAnswers() {
+            // Calculate results based on answers
+            let gayScore = 0;
+            let lesbianScore = 0;
+            let bisexualScore = 0;
+            
+            answers.forEach(answer => {
+                if (answer === 1) gayScore++;
+                if (answer === 2) lesbianScore++;
+                if (answer === 3) bisexualScore++;
+            });
+            
+            const total = answers.length;
+            const gayPercent = Math.round((gayScore / total) * 100);
+            const lesbianPercent = Math.round((lesbianScore / total) * 100);
+            const bisexualPercent = Math.round((bisexualScore / total) * 100);
+            
+            document.getElementById('question-section').classList.add('fade-out');
+            
+            setTimeout(() => {
+                document.getElementById('question-section').classList.add('hidden');
+                document.getElementById('result').classList.remove('hidden');
+                document.getElementById('result').classList.add('fade-in');
+                
+                // Animate result percentages
+                animateValue('gay-percent', 0, gayPercent, 1500);
+                animateValue('lesbian-percent', 0, lesbianPercent, 1500);
+                animateValue('bisexual-percent', 0, bisexualPercent, 1500);
+                
+                // Draw chart
+                drawChart(gayPercent, lesbianPercent, bisexualPercent);
+            }, 700);
+        }
+
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                obj.innerHTML = value + '%';
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        function drawChart(gay, lesbian, bisexual) {
+            const ctx = document.getElementById('resultChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['گرایش به همجنس', 'گرایش به جنس مخالف', 'دوجنس‌گرا'],
+                    datasets: [{
+                        data: [gay, lesbian, bisexual],
+                        backgroundColor: [
+                            'rgba(79, 172, 254, 0.9)',
+                            'rgba(240, 147, 251, 0.9)',
+                            'rgba(152, 102, 255, 0.9)'
+                        ],
+                        borderColor: [
+                            'rgba(79, 172, 254, 1)',
+                            'rgba(240, 147, 251, 1)',
+                            'rgba(152, 102, 255, 1)'
+                        ],
+                        borderWidth: 3,
+                        hoverOffset: 15
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            rtl: true,
+                            labels: {
+                                font: {
+                                    family: 'Vazirmatn',
+                                    size: 16,
+                                    weight: 'bold'
+                                },
+                                usePointStyle: true,
+                                padding: 25
+                            }
+                        }
+                    },
+                    animation: {
+                        animateScale: true,
+                        animateRotate: true,
+                        duration: 2000
+                    },
+                    cutout: '60%'
+                }
+            });
+        }
+
+        function resetTest() {
+            currentQuestion = 0;
+            answers = [];
+            gender = '';
+            
+            document.getElementById('result').classList.add('fade-out');
+            document.getElementById('note').style.opacity = '0';
+            
+            setTimeout(() => {
+                document.getElementById('result').classList.add('hidden');
+                document.getElementById('result').classList.remove('fade-in');
+                document.getElementById('gender-selection').classList.remove('hidden');
+                document.getElementById('gender-selection').classList.remove('fade-out');
+                document.getElementById('progress').style.width = '0%';
+            }, 700);
+        }
+
+        function createConfetti() {
+            const colors = ['#f44336', '#e91e63', '#9c27b0', '#673ab7', '#3f51b5', '#2196f3', '#03a9f4', '#00bcd4', '#009688', '#4caf50', '#8bc34a', '#cddc39', '#ffeb3b', '#ffc107', '#ff9800', '#ff5722'];
+            const container = document.body;
+            
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = Math.random() * 10 + 5 + 'px';
+                confetti.style.animation = `confetti-fall ${Math.random() * 3 + 2}s linear forwards`;
+                container.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        // Initialize AOS and Feather Icons
+        document.addEventListener('DOMContentLoaded', () => {
+            AOS.init({
+                duration: 1000,
+                once: true,
+                easing: 'ease-in-out',
+                offset: 120
+            });
+            feather.replace();
+        });
+    </script>
+</body>
+</html>
